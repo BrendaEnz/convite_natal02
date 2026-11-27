@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convite de Natal</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #fff8e7;
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+      background: radial-gradient(ellipse at bottom, #236044, #103b2b 58%, #071d18);
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      inset: -100% 0 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(3px 3px at 30px 40px, white 98%, transparent),
+        radial-gradient(2px 2px at 120px 170px, white 98%, transparent),
+        radial-gradient(3px 3px at 220px 90px, white 98%, transparent),
+        radial-gradient(2px 2px at 310px 230px, white 98%, transparent);
+      background-size: 400px 300px;
+      animation: nevar 12s linear infinite;
+    }
+
+    body::after {
+      opacity: .5;
+      background-size: 300px 240px;
+      animation-duration: 18s;
+    }
+
+    @keyframes nevar {
+      to { transform: translateY(100vh); }
+    }
+
+    .cartao {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      padding: 34px 24px;
+      border: 1px solid #e9ce84;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #1d593c, #123c2b);
+      box-shadow: 0 0 35px #f3d58a33, 0 20px 60px #0008;
+      animation: surgir .8s ease-out both;
+    }
+
+    @keyframes surgir {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .luzes {
+      font-family: sans-serif;
+      font-size: 22px;
+      letter-spacing: 5px;
+      animation: piscar 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes piscar {
+      to { filter: brightness(1.6); }
+    }
+
+    .arvore {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 72px;
+      animation: balancar 2.5s ease-in-out infinite;
+    }
+
+    @keyframes balancar {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: #f3d58a;
+      font-size: clamp(32px, 8vw, 44px);
+    }
+
+    p { line-height: 1.7; }
+
+    .botao {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 13px 21px;
+      border-radius: 999px;
+      background: #f3d58a;
+      color: #173526;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .botao:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px #0005;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="cartao">
+    <div class="luzes" aria-hidden="true">🔴 🟡 🟢 🔴 🟡</div>
+    <div class="arvore" aria-hidden="true">🎄</div>
+    <h1>Você está convidado!</h1>
+    <p>Temos uma noite especial para celebrar com você.</p>
+    <a class="botao" href="convite.html">✨ Abrir convite ✨</a>
+  </main>
+</body>
+</html>
